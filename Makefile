@@ -3,12 +3,13 @@ FFOPT ?= -v 0
 PY    ?= python3
 K     ?= 2
 NU    ?= 0.1
+ZIP   ?= TP3-EF.zip
 
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 RUN = $(FF) $(FFOPT)
 
-.PHONY: help all q1 q2 q2-k2 q2-k3 q3 q4 figures clean
+.PHONY: help all q1 q2 q2-k2 q2-k3 q3 q4 figures clean zip
 
 help:
 	@echo "make q1      [K=2|3] [N=16]           validation (Newton + erreurs)"
@@ -18,7 +19,8 @@ help:
 	@echo "make q4      [NU=0.1] [N=64]          cavite"
 	@echo "make figures                          figures a partir de results/"
 	@echo "make all                              q1 q2 q3 q4 figures"
-	@echo "make clean                            supprime results/ et figures/"
+	@echo "make zip     [ZIP=TP3-EF.zip]         archive code + results/ + figures/"
+	@echo "make clean                            supprime results/, figures/ et l'archive"
 
 all: q1 q2 q3 q4 figures
 
@@ -49,5 +51,9 @@ q4:
 figures:
 	$(PY) scripts/plots.py
 
+zip:
+	rm -f $(ZIP)
+	zip -r $(ZIP) Makefile README.md src scripts $(wildcard results figures) -x '*__pycache__*'
+
 clean:
-	rm -rf results figures
+	rm -rf results figures $(ZIP)
